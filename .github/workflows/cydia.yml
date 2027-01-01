@@ -1,0 +1,85 @@
+name: Aggiorna Cydia
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tachyons-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Genera indici APT e catalogo
+        shell: python
+        run: |
+          import bz2, gzip, hashlib, re, shutil, subprocess
+          from email.parser import Parser
+          from email.utils import formatdate
+          from html import escape
+          from pathlib import Path
+          out = Path('_site')
+          out.mkdir()
+          shutil.copyfile('CydiaIcon.png',out/'CydiaIcon.png')
+          cards, entries, seen = [], [], set()
+          archs = {'iphoneos-arm'}
+          for src in sorted(Path('.').rglob('*.deb')):
+              if src.is_symlink() or not src.is_file():
+                  raise ValueError(src)
+              name = re.sub('[^a-zA-Z0-9._+~-]', '_', src.name)
+              if name.startswith('.') or (out/name).exists():
+                  raise ValueError(f'Rinomina il file {src}')
+              print(src)
+              control = subprocess.check_output(['dpkg-deb','-f','./'+str(src)],text=True).strip()
+              fields = Parser().parsestr(control)
+              pkg, ver, arch = [fields[x] for x in ('Package','Version','Architecture')]
+              identity = (pkg,ver,arch)
+              if not pkg or not ver or arch not in ('iphoneos-arm','all') or identity in seen:
+                  raise ValueError(f'Pacchetto duplicato o incompatibile: {identity}')
+              if fields.defects or any(x in fields for x in ('Filename','Size','MD5sum','SHA1','SHA256','SHA512')):
+                  raise ValueError(f'Metadati non validi: {src}')
+              seen.add(identity)
+              archs.add(arch)
+              shutil.copyfile(src,out/name)
+              data = src.read_bytes()
+              entry = f'{control}\nFilename: ./{name}\nSize: {len(data)}\n'
+              for key,algo in [('MD5sum','md5'),('SHA1','sha1'),('SHA256','sha256')]:
+                  entry += f'{key}: {hashlib.new(algo,data).hexdigest()}\n'
+              entries.append(entry+'\n')
+              title = escape(fields.get('Name') or pkg)
+              desc = escape((fields.get('Description') or pkg).splitlines()[0])
+              cards.append(f'<article><div><h3>{title}</h3><p>{desc}</p></div><a download href="{name}">↓ .deb <small>v{escape(ver)}</small></a></article>')
+          page = Path('index.html').read_text()
+          start = page.index('</h2>')+5
+          end = page.index('<footer>',start)
+          (out/'index.html').write_text(page[:start]+'\n'+'\n'.join(cards or ['<p>Nessun pacchetto disponibile.</p>'])+'\n'+page[end:])
+          index = ''.join(entries).encode()
+          files = {'Packages':index,'Packages.gz':gzip.compress(index,mtime=0),'Packages.bz2':bz2.compress(index)}
+          for name,data in files.items():
+              (out/name).write_bytes(data)
+          release = Path('Release').read_text().split('MD5Sum:')[0]
+          release = re.sub('(?m)^Date:.*','Date: '+formatdate(usegmt=True),release)
+          release = re.sub('(?m)^Architectures:.*','Architectures: '+' '.join(sorted(archs)),release)
+          for key,algo in [('MD5Sum','md5'),('SHA1','sha1'),('SHA256','sha256'),('SHA512','sha512')]:
+              release += key+':\n'
+              for name,data in files.items():
+                  release += f' {hashlib.new(algo,data).hexdigest()} {len(data)} {name}\n'
+          (out/'Release').write_text(release)
+          print(len(entries),'pacchetti indicizzati')
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
