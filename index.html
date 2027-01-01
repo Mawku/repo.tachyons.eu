@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tachyons · Sorgente per Cydia</title>
+<meta name="description" content="Aggiungi la sorgente Tachyons a Cydia e consulta i pacchetti per iOS con jailbreak rootful.">
+<link rel="icon" href="CydiaIcon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081615;color:#f5fff9;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:88%;max-width:970px;margin:auto;display:block}
+header,footer,article,.line{display:-webkit-flex;display:flex;align-items:center;justify-content:space-between}
+header{height:94px;border-bottom:1px solid #28413e}
+header img{width:38px;vertical-align:middle;margin-right:10px}
+header b{font-size:20px;letter-spacing:-.7px}
+a{color:#acf8d1;text-decoration:none}
+a:hover{text-decoration:underline}
+section{position:relative;padding:80px 0 74px}
+.intro{position:relative;z-index:1;max-width:470px}
+label,h2,header a{font:600 12px/1.5 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:1.6px;color:#a8f4cd}
+h1{font-size:94px;letter-spacing:-.076em;line-height:1.08;margin:13px 0 14px}
+p{margin:0;color:#b1c6c2}
+.intro p{font-size:19px;margin-bottom:32px}
+.line{width:100%;max-width:395px;border-bottom:1px solid #3c5956;padding:10px 0}
+input,button{background:transparent;border:none;color:#d7e9e5;font:15px/1.5 Consolas,monospace;padding:0}
+input{width:78%;min-width:0}
+button{color:#a8f4cd;cursor:pointer;font:600 15px -apple-system,"Segoe UI",sans-serif}
+.add{display:inline-block;background:#a8f4cd;color:#09221e;padding:14px 22px;margin-top:22px;border-radius:12px;font-size:17px;font-weight:700}
+.add:hover{background:#ceffe5;text-decoration:none}
+.add span{font-size:22px;line-height:1;margin-right:9px}
+svg{position:absolute;width:55%;right:-5%;top:5%;height:90%}
+h2{margin:0 0 18px}
+article{border-top:1px solid #36504b;padding:25px 0;gap:12px}
+article div{max-width:78%}
+h3{margin:0 0 4px;font-size:22px;letter-spacing:-.6px}
+article a{font-weight:600;text-align:right;white-space:nowrap}
+small{display:block;color:#9eb4ad;font-weight:400}
+footer{padding:21px 0 42px;border-top:1px solid #29413e;color:#a2b6b2;font-size:14px}
+@media(max-width:850px){svg{opacity:.58;right:-6%;width:48%}h1{font-size:72px}}
+@media(max-width:680px){header{height:76px}header b{font-size:17px}header a{font-size:11px}header img{width:32px;margin-right:7px}section{padding:65px 0 52px}svg{width:44%;height:auto;top:3px;right:-6%;opacity:.7}h1{font-size:57px;font-size:14vw;margin:17px 0 10px}.intro p{font-size:16px;margin-bottom:17px}.add{text-align:center;width:100%}.line{max-width:none}input{font-size:14px}article p{font-size:14px}h3{font-size:20px}footer{font-size:12px}}
+@media(max-width:360px){input{font-size:12px}button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><b><img src="CydiaIcon.png" alt="">Tachyons</b><a href="https://github.com/Mawku/cydia-repo">GitHub ↗</a></header>
+<section>
+<svg viewBox="0 0 510 430" aria-hidden="true">
+<defs>
+<radialGradient id="l" cx=".28" cy=".13" r=".92">
+<stop stop-color="#f4ffce"/><stop offset=".31" stop-color="#a8f4cd"/><stop offset=".65" stop-color="#299386"/><stop offset="1" stop-color="#081615"/>
+</radialGradient>
+<radialGradient id="halo"><stop stop-color="#38ab92" stop-opacity=".33"/><stop offset="1" stop-color="#38ab92" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="256" cy="216" r="209" fill="url(#halo)"/>
+<g transform="translate(255 215) rotate(-32)" stroke="#77c7ac" fill="none">
+<ellipse rx="255" ry="76" opacity=".4"/>
+<ellipse rx="228" ry="56" opacity=".72"/>
+<ellipse rx="183" ry="39" stroke="#dcffcd"/>
+<circle r="126" fill="url(#l)" stroke="none"/>
+<path d="M-183 0a183 39 0 0 0 366 0" stroke="#edffce" stroke-width="2"/>
+<path d="M-228 0a228 56 0 0 0 456 0"/>
+<path d="M-255 0a255 76 0 0 0 510 0" opacity=".45"/>
+<circle cx="209" cy="22.4" r="10" fill="#eeffd1" stroke="none"/>
+<circle cx="-175" cy="55" r="6" fill="#a8f4cd"/>
+</g>
+<path fill="#dcffcd" d="M94 111l3 13 13 3-13 3-3 13-3-13-13-3 13-3zM398 281l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/>
+<g fill="#a8f4cd"><circle cx="144" cy="78" r="2"/><circle cx="365" cy="52" r="3"/><circle cx="302" cy="373" r="2"/><circle cx="80" cy="201" r="2"/></g>
+</svg>
+<div class="intro">
+<label for="url">Sorgente Cydia</label>
+<h1>Tachyons</h1>
+<p>Pacchetti per iOS con jailbreak rootful.</p>
+<div class="line"><input id="url" readonly value="https://repo.tachyons.eu/" onclick="this.select()"><button type="button" id="copy" aria-live="polite">Copia</button></div>
+<a class="add" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://repo.tachyons.eu/"><span>+</span>Aggiungi a Cydia</a>
+</div>
+</section>
+<h2>Pacchetti disponibili</h2>
+<article><div><h3>Tachyons Test</h3><p>Installa solo un file di testo. Puoi rimuoverlo da Cydia senza riavviare.</p></div><a download href="eu.tachyons.test_1.0.0_iphoneos-arm.deb" aria-label="Scarica Tachyons Test">↓ .deb <small>v1.0.0</small></a></article>
+<footer><span>Tachyons · iOS rootful</span><a href="Release">Release</a><a href="Packages">Indice APT</a></footer>
+</main>
+<script>
+var btn=document.getElementById('copy'),url=document.getElementById('url');
+function done(){btn.innerHTML='Copiato';setTimeout(function(){btn.innerHTML='Copia'},2200)}
+function manual(){url.focus();url.select();url.setSelectionRange(0,url.value.length);try{if(document.execCommand('copy'))return done()}catch(e){}window.prompt("Copia l'indirizzo della sorgente",url.value)}
+btn.onclick=function(){if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(url.value).then(done,manual)}else manual()};
+</script>
+</body></html>

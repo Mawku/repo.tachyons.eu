@@ -1,0 +1,25 @@
+Origin: Tachyons
+Label: Tachyons
+Suite: stable
+Version: 1.0
+Codename: tachyons
+Architectures: iphoneos-arm
+Components: main
+Date: Fri, 01 Jan 2027 14:30:12 GMT
+Description: Pacchetti per Cydia classico su iOS rootful
+MD5Sum:
+ 003ba02fd7c8c00de29293212fd706c7 629 Packages
+ 2e7820226e62c4998606cf1cb9c7e50b 462 Packages.bz2
+ 5d0e05e0eeb4e64efba2308b54cfcbc6 425 Packages.gz
+SHA1:
+ 908f41d080a2a9b664cffe1f62f57d91b4f996ea 629 Packages
+ 81f3a08d67599ea396c3c963e97843b43af7f1f1 462 Packages.bz2
+ 97edaf611fa96d12631e18b9fb87e466e47b581b 425 Packages.gz
+SHA256:
+ 287b447edef7c84f5542c7938df4189b838143e4385cbd5d2b88955cc7124304 629 Packages
+ d8f0df8167f1d62422de742ed9c65f87b406a6a75da2e04ee45d938cd1243870 462 Packages.bz2
+ 772794553605d24aa57f11b347cf4ccb060b2e88f543db35b951d44248998571 425 Packages.gz
+SHA512:
+ 5e3a242712c6e251f783825b857091088a5b210f4bd481d621584e80fbc20f05d0836bc0411dc5cfc528b6e1fc6fe3416a8938408d103d8e3753e4b7907d6a6a 629 Packages
+ a904f84c3a01a6a5ca8395451cd4f9dba560a672b364f3edadbc1c44672409c1b03f0e2cdc6b47bb501f343231aae375a60657bcdc94bf4becbb836e776d09b1 462 Packages.bz2
+ ccc6e79b9b8cfa9496d0b01f4cf9a8e2be7eb6322fc2a413d24aea45a3dfb9c45262dcf5e7a96a67b006a1236fc9bbcc96411900baa2f48f8cc7c7f60648d608 425 Packages.gz

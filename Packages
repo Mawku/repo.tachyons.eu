@@ -1,0 +1,18 @@
+Package: eu.tachyons.test
+Name: Tachyons Test
+Version: 1.0.0
+Architecture: iphoneos-arm
+Section: Utilities
+Priority: optional
+Maintainer: Tachyons <Mawku@users.noreply.github.com>
+Author: Tachyons
+Installed-Size: 1
+Description: Verifica il funzionamento della sorgente Tachyons.
+ Installa solo un file di testo in /usr/share/doc/eu.tachyons.test/.
+ Nessuna app, nessuno script e nessun riavvio richiesto.
+Filename: ./eu.tachyons.test_1.0.0_iphoneos-arm.deb
+Size: 914
+MD5sum: db49fb81570eebd9fd37ced17ea5fa54
+SHA1: 83ca6300a5df35c8e5fcfba6f8b9e6de78c90167
+SHA256: 627cf7ccef51688fa993c0f0ddfe594c395e1e65d6860b4efb93afefeb886b05
+
