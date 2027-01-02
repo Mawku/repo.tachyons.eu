@@ -3,32 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AmberWA · 1.0 Beta 2.3</title>
+<title>AmberWA 1.0 Beta</title>
 <style>
-body{background:#efeff4;color:#202024;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;margin:0 auto;padding:16px;max-width:580px}
+body{margin:0 auto;padding:16px 12px 24px;max-width:560px;background:#efeff4;color:#202026;font:15px/1.45 "Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
 img{float:left;border-radius:13px;margin:2px 12px 0 0}
-h1{font-size:23px;margin:0}small{color:#62626a}
-h2{clear:both;font-size:17px;margin:20px 0 7px}
-div{background:white;border:1px solid #d5d5da;border-radius:8px;padding:12px}
-p,ul{margin:0}ul{padding-left:19px}li+li,p+p{margin-top:8px}
+h1{font-size:23px;margin:0;line-height:1.3}
+small{color:#585865;font-size:13px}
+h2{clear:both;font-size:17px;margin:19px 4px 6px}
+div,ul{margin:0;padding:0;background:#fff;border:1px solid #d5d5da;border-radius:9px;list-style:none}
+li,div{padding:10px 12px}
+li+li{border-top:1px solid #e1e1e6}
+p{margin:12px 4px}
+.intro{clear:both;padding-top:12px;margin-top:0}
+.warning{background:#fff8e6;border-color:#e4c581}
+.warning strong{color:#7d3900}
 </style>
 </head>
 <body>
-<img src="amberwa.png" width="56" height="56" alt="">
-<h1>AmberWA</h1>
+<img src="amberwa.png" width="54" height="54" alt="">
+<h1>AmberWA 1.0 Beta</h1>
 <small>iOS 7–10 · ARMv7 · Build 22</small>
-<h2>About</h2>
-<div><p>Link your iPhone to your WhatsApp account over Wi-Fi. Scan the QR code with your main phone. The linked iPhone needs no SIM or bridge server.</p>
-<p>Read the latest ten messages per chat on first sync, send encrypted direct messages, search chats and swipe to reply. Customize your wallpaper and bubble colors.</p></div>
-<h2>What’s New in 1.0 Beta 2.3</h2>
-<div><ul><li>English interface, alerts and permission prompts.</li>
-<li>Saved chats open while AmberWA reconnects.</li>
-<li>Automatic sign-in can reuse the saved session after an in-place update.</li>
-<li>Package revision 22.1 adds this Cydia page and a repository icon.</li></ul></div>
-<h2>Before installing</h2>
-<div><p>For rootful jailbreaks with ad hoc app support. Update using the same installation method. Switching from an IPA to this package may require linking again.</p>
-<p>Keep AmberWA open to receive messages. Groups, media and profile editing are experimental. Calls and push notifications are unavailable.</p>
-<p>Automatic sign-in stores keys on this iPhone. Other software on a jailbroken device may be able to access them.</p></div>
-<p><small>Independent project. Not affiliated with WhatsApp or Meta.</small></p>
+<p class="intro">Use your older iPhone as a linked device for WhatsApp. AmberWA connects directly over Wi-Fi. You don’t need a SIM in the linked iPhone or a separate bridge server.</p>
+<div class="warning"><strong>Best for one-to-one text chats.</strong> Photo uploads and voice messages do not work reliably in this beta. Keep your main phone handy for media and time-sensitive messages.</div>
+<h2>What works</h2>
+<ul>
+<li><strong>QR linking.</strong> Tap Connect. On your main phone, open WhatsApp → Linked Devices → Link a Device and scan the code.</li>
+<li><strong>Recent chats.</strong> The first sync imports up to 10 recent messages per chat to save memory. You can read saved chats offline.</li>
+<li><strong>Direct messages.</strong> Send end-to-end encrypted texts. Swipe right to quote a message or touch and hold to copy it. Drafts stay in memory while the app is running.</li>
+<li><strong>Chat list.</strong> Search chats, filter unread conversations, see timestamps and unread counts, or mark all chats as read.</li>
+<li><strong>Contacts.</strong> Start a chat with an international phone number, view available contact names and set a local name on this iPhone.</li>
+<li><strong>Appearance.</strong> Pick a photo or solid color for your wallpaper, dim the background, change incoming and outgoing bubble colors and adjust text size.</li>
+<li><strong>Settings.</strong> Hide message previews, skip profile photos to save data, clear the image cache, check connection status, pause, reconnect or unlink this device.</li>
+</ul>
+<h2>Known issues</h2>
+<ul>
+<li><strong>Sending photos.</strong> You can select a photo, but the upload may fail after you tap Send. Check delivery on your main phone before retrying.</li>
+<li><strong>Incoming voice messages.</strong> Voice messages may never appear. Even when a message appears, AmberWA may be unable to download or play it. Listen on your main phone.</li>
+<li><strong>Sending voice messages.</strong> You can record and preview up to 60 seconds. Sending can fail with HTTP 401.</li>
+<li><strong>Incoming texts.</strong> Keep AmberWA open. New messages can be delayed or missing even when Settings shows Connected. Reconnecting may not recover them.</li>
+<li><strong>Replies and receipts.</strong> Replies may appear in a separate chat. Delivery and read indicators, including blue ticks, may not update for both people.</li>
+<li><strong>Groups.</strong> Some chats are read-only. Sending is experimental and limited to 32 participants and 32 recipient devices. Quoted replies in groups are unavailable.</li>
+<li><strong>Profiles.</strong> Some names and photos may be missing. Changes to your own profile photo or About text are experimental. Verify them on your main phone.</li>
+</ul>
+<h2>Not supported</h2>
+<div>Voice and video calls, background push notifications and full chat history import are unavailable. Use your main phone for these features.</div>
+<h2>What’s New in 1.0 Beta</h2>
+<ul>
+<li>English menus, alerts and permission prompts.</li>
+<li>Saved chats open while AmberWA reconnects. Automatic sign-in reuses your local session when you reopen the app or update it in place.</li>
+<li>A microphone button beside Send, with options to preview or discard a recording.</li>
+</ul>
+<h2>Installation and privacy</h2>
+<div>This package targets rootful jailbreaks with ad hoc app support. Update in place using the same installation method. Removing the app or switching from IPA to DEB may require linking again.</div>
+<p>Automatic sign-in stores the session and its key on this iPhone. Other software on a jailbroken device may be able to access them. Use a device passcode and review Linked Devices on your main phone.</p>
+<p><small>AmberWA is an independent project. It is not affiliated with WhatsApp or Meta.</small></p>
 </body>
 </html>
