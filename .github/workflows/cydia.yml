@@ -26,6 +26,7 @@ jobs:
           out = Path('_site')
           out.mkdir()
           shutil.copyfile('CydiaIcon.png',out/'CydiaIcon.png')
+          shutil.copytree('depictions', out/'depictions')
           cards, entries, seen = [], [], set()
           archs = {'iphoneos-arm'}
           for src in sorted(Path('.').rglob('*.deb')):
@@ -59,6 +60,12 @@ jobs:
           end = page.index('<footer>',start)
           (out/'index.html').write_text(page[:start]+'\n'+'\n'.join(cards or ['<p>Nessun pacchetto disponibile.</p>'])+'\n'+page[end:])
           index = ''.join(entries).encode()
+          for entry in entries:
+              fields = Parser().parsestr(entry)
+              if fields['Package'] == 'local.wa8.session':
+                  for key, file in [('Depiction','amberwa.html'),('Icon','amberwa.png')]:
+                      if fields[key] != 'https://repo.tachyons.eu/depictions/'+file or not (out/'depictions'/file).is_file():
+                          raise ValueError('Missing AmberWA '+key)
           files = {'Packages':index,'Packages.gz':gzip.compress(index,mtime=0),'Packages.bz2':bz2.compress(index)}
           for name,data in files.items():
               (out/name).write_bytes(data)
